@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>幹部訓練情境演練</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef4f1; --card:#ffffff; --ink:#17302b; --muted:#5b726c;
+  --teal:#0d5c4d; --teal2:#12836c; --yellow:#f5c518; --red:#d93a2b;
+  --line:#d7e4df; --soft:#e3efe9; --warn:#fdf3e3; --bad:#fdecea; --good:#e6f4ec;
+  --shadow:0 10px 28px rgba(13,60,50,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1a17; --card:#172622; --ink:#eef6f2; --muted:#a9c0b8;
+    --teal:#7fd6bd; --teal2:#2fae8c; --line:#2a3f39; --soft:#1d332d;
+    --warn:#3a2f18; --bad:#3d211d; --good:#1c3529; --shadow:0 10px 28px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.65}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 48px}
+
+/* hero */
+.hero{background:linear-gradient(150deg,#0a4a3e 0%,#0d6b57 55%,#12836c 100%);color:#fff;
+  padding:28px 20px 0;overflow:hidden}
+.hero-in{max-width:980px;margin:0 auto}
+.hero .when{display:inline-block;background:var(--yellow);color:#17302b;font-weight:900;
+  padding:4px 14px;border-radius:999px;font-size:.92rem}
+.hero h1{margin:14px 0 6px;font-size:clamp(1.9rem,6vw,3rem);font-weight:900;letter-spacing:.02em;line-height:1.2}
+.hero p{margin:0 0 18px;color:#d8efe6;max-width:640px;font-size:1.02rem}
+.route{display:block;width:100%;height:auto;margin-top:4px}
+.mantra{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.mantra span{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.45);
+  border-radius:14px;padding:8px 14px;font-weight:900;font-size:1.05rem}
+.mantra b{color:var(--yellow)}
+.mantra small{display:block;font-weight:500;font-size:.78rem;color:#d8efe6}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px;
+  display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(min-width:700px){ .tabs{grid-template-columns:repeat(4,1fr)} }
+.tab{border:2px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:10px 12px;font-weight:900;font-size:1rem}
+.tab[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){ .tab[aria-selected="true"]{color:#0e1a17} }
+.panel{display:none}
+.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow);padding:22px;margin:14px 0}
+h2{font-size:1.45rem;margin:4px 0 8px;font-weight:900}
+h3{font-size:1.12rem;margin:18px 0 6px;font-weight:900}
+.lead{color:var(--muted);margin:0 0 6px}
+.big-btn{background:var(--yellow);color:#17302b;border:none;border-radius:16px;
+  padding:16px 26px;font-size:1.2rem;font-weight:900;width:100%;box-shadow:0 6px 0 #c79a06}
+.big-btn:active{transform:translateY(3px);box-shadow:0 3px 0 #c79a06}
+.ghost-btn{background:var(--card);color:var(--teal);border:2px solid var(--teal);
+  border-radius:14px;padding:12px 20px;font-weight:900;font-size:1rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.chip{display:inline-block;padding:2px 12px;border-radius:999px;font-size:.85rem;font-weight:900;
+  background:var(--soft);color:var(--teal)}
+.chip.red{background:var(--bad);color:var(--red)}
+.chip.yellow{background:var(--warn);color:#9a6b00}
+@media (prefers-color-scheme: dark){ .chip.yellow{color:var(--yellow)} }
+
+/* draw */
+.stage{text-align:center;padding:8px 0 2px}
+.stage .qmark{font-size:3.2rem;line-height:1}
+#drawCard{text-align:left}
+#drawCard .scene{font-size:1.22rem;font-weight:700;line-height:1.75;margin:10px 0}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.roles div{background:var(--soft);border-radius:14px;padding:10px;text-align:center;font-size:.92rem}
+.roles b{display:block;font-size:1rem}
+.timer{display:flex;align-items:center;gap:12px;justify-content:center;margin:16px 0 4px;flex-wrap:wrap}
+#clock{font-size:2.4rem;font-weight:900;font-variant-numeric:tabular-nums;min-width:130px;text-align:center}
+#clock.urgent{color:var(--red)}
+.tbtn{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;
+  padding:10px 18px;font-weight:900}
+.tbtn.main{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){ .tbtn.main{color:#0e1a17} }
+.answer{display:none;margin-top:16px;border-top:2px dashed var(--line);padding-top:6px}
+.answer.on{display:block}
+.answer ol{margin:6px 0;padding-left:1.4em}
+.answer li{margin:5px 0}
+.say{background:var(--good);border-radius:14px;padding:12px 16px;margin:12px 0;font-weight:700}
+.ng{background:var(--bad);border-radius:14px;padding:12px 16px;margin:12px 0}
+.ng b{color:var(--red)}
+.progress-note{text-align:center;color:var(--muted);font-size:.92rem;margin-top:10px}
+
+/* list */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.fbtn{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+  padding:8px 16px;font-weight:900}
+.fbtn[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:#17302b}
+details.q{background:var(--card);border:1px solid var(--line);border-radius:18px;
+  margin:10px 0;box-shadow:var(--shadow);overflow:hidden}
+details.q summary{cursor:pointer;padding:16px 20px;font-weight:900;font-size:1.05rem;
+  list-style:none;display:flex;gap:10px;align-items:center;min-height:44px}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary .num{background:var(--teal);color:#fff;border-radius:10px;
+  min-width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+@media (prefers-color-scheme: dark){ details.q summary .num{color:#0e1a17} }
+details.q .body{padding:0 20px 18px}
+details.q .scene{font-weight:700;font-size:1.05rem}
+
+/* quiz */
+#quizBox .qtext{font-size:1.2rem;font-weight:900;line-height:1.6;margin:8px 0 14px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);
+  border:2px solid var(--line);border-radius:14px;padding:14px 18px;margin:8px 0;
+  font-size:1.02rem;font-weight:700}
+.opt.right{background:var(--good);border-color:var(--teal2)}
+.opt.wrong{background:var(--bad);border-color:var(--red)}
+.opt:disabled{cursor:default;opacity:.92}
+.feedback{border-radius:14px;padding:12px 16px;margin:12px 0;display:none;font-weight:700}
+.feedback.on{display:block}
+.feedback.ok{background:var(--good)} .feedback.no{background:var(--bad)}
+.scorebar{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-weight:900}
+.stars{font-size:2.6rem;text-align:center;letter-spacing:.15em;margin:10px 0}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+.stars span{display:inline-block;animation:pop .5s both}
+.stars span:nth-child(2){animation-delay:.15s}.stars span:nth-child(3){animation-delay:.3s}
+@media (prefers-reduced-motion: reduce){ .stars span{animation:none} html{scroll-behavior:auto} }
+
+/* judge cards */
+.judge-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){ .judge-grid{grid-template-columns:1fr 1fr 1fr} }
+.step{width:100%;text-align:left;background:var(--soft);border:2px solid transparent;color:var(--ink);
+  border-radius:14px;padding:12px 16px;margin:7px 0;font-size:.99rem;line-height:1.6}
+.step b{color:var(--teal)}
+.step.done{border-color:var(--teal2);background:var(--good)}
+.step.done::after{content:" ✓";color:var(--teal2);font-weight:900}
+.light{display:flex;gap:10px;border-radius:14px;padding:12px 16px;margin:8px 0;align-items:flex-start}
+.light .dot{width:20px;height:20px;border-radius:50%;flex:none;margin-top:5px}
+.light.g{background:var(--good)} .light.g .dot{background:#2fae5f}
+.light.y{background:var(--warn)} .light.y .dot{background:#e8a812}
+.light.r{background:var(--bad)} .light.r .dot{background:var(--red)}
+.flow{display:grid;gap:8px;margin:10px 0}
+.flow div{display:flex;gap:12px;background:var(--soft);border-radius:14px;padding:12px 16px}
+.flow b{flex:none;color:var(--teal)}
+details.teacher{background:var(--card);border:2px dashed var(--line);border-radius:18px;margin:18px 0;padding:4px 20px}
+details.teacher summary{cursor:pointer;font-weight:900;padding:14px 0;min-height:44px}
+footer{text-align:center;color:var(--muted);font-size:.88rem;margin-top:34px}
+@media(max-width:560px){ .roles{grid-template-columns:1fr} .card{padding:18px} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <span class="when">12/19 幹部訓練 · 09:30–10:00 情境演練</span>
+    <h1>路上遇到狀況，<br>幹部先做什麼？</h1>
+    <p>冬季騎跡要從新竹騎到大甲、東勢、大湖再回來。幹部不是老師，也不是技師——幹部是最先發現狀況、穩住學員、把消息傳給老師的人。先把這五個字練熟：</p>
+    <div class="mantra" aria-label="幹部處理口訣">
+      <span><b>停</b><small>到安全處停下</small></span>
+      <span><b>看</b><small>看人、看車、看環境</small></span>
+      <span><b>問</b><small>問學員發生什麼事</small></span>
+      <span><b>報</b><small>回報老師位置與狀況</small></span>
+      <span><b>陪</b><small>陪著學員，不丟下</small></span>
+    </div>
+    <svg class="route" viewBox="0 0 980 134" role="img" aria-label="冬季騎跡路線：新竹到大甲走海線，大甲到東勢、大湖，由大湖走台三線回新竹">
+      <path d="M40 88 C 220 30, 360 96, 520 58 S 820 34, 940 66" fill="none" stroke="#f5c518" stroke-width="5" stroke-dasharray="14 10" stroke-linecap="round"/>
+      <g font-family="Noto Sans TC,sans-serif" font-weight="900" font-size="21" fill="#ffffff" text-anchor="middle">
+        <circle cx="40" cy="88" r="11" fill="#d93a2b" stroke="#fff" stroke-width="4"/><text x="40" y="122">新竹</text>
+        <circle cx="360" cy="80" r="11" fill="#d93a2b" stroke="#fff" stroke-width="4"/><text x="360" y="114">大甲</text>
+        <circle cx="560" cy="52" r="11" fill="#d93a2b" stroke="#fff" stroke-width="4"/><text x="560" y="30">東勢</text>
+        <circle cx="760" cy="44" r="11" fill="#d93a2b" stroke="#fff" stroke-width="4"/><text x="760" y="22">大湖</text>
+        <circle cx="940" cy="66" r="11" fill="#d93a2b" stroke="#fff" stroke-width="4"/><text x="940" y="104">新竹</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" role="tablist" aria-label="演練方式">
+    <button class="tab" role="tab" aria-selected="true" data-panel="p-draw">🎲 抽題演練</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="p-list">📋 全部題目</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="p-quiz">⭐ 快問快答</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="p-judge">🔍 判斷小卡</button>
+  </nav>
+
+  <!-- 抽題演練 -->
+  <section class="panel on" id="p-draw">
+    <div class="card">
+      <h2>分組抽題，演給大家看</h2>
+      <p class="lead">每組 3 人：一位演<b>幹部</b>、一位演<b>學員</b>、一位當<b>觀察員</b>。抽到題目先討論 3 分鐘，再演出來；演完才打開參考做法對照，觀察員說出一個做得好的地方、一個可以更好的地方。</p>
+      <div class="stage" id="drawStage">
+        <div class="qmark" aria-hidden="true">🚴</div>
+        <p class="lead">準備好了嗎？</p>
+      </div>
+      <article id="drawCard" hidden>
+        <span class="chip" id="drawCat"></span>
+        <h3 id="drawTitle" style="font-size:1.35rem"></h3>
+        <p class="scene" id="drawScene"></p>
+        <div class="roles">
+          <div><b>🧑‍🤝‍🧑 幹部</b>照口訣處理，開口說話</div>
+          <div><b>🎒 學員</b>把情境演得像真的</div>
+          <div><b>👀 觀察員</b>看有沒有做到停看問報陪</div>
+        </div>
+        <div class="timer">
+          <span id="clock">3:00</span>
+          <button class="tbtn main" id="timerBtn">▶ 開始討論</button>
+          <button class="tbtn" id="timerReset">重設</button>
+        </div>
+        <div class="answer" id="drawAnswer"></div>
+        <div class="row" style="margin-top:14px">
+          <button class="ghost-btn" id="revealBtn">演完了，看參考做法</button>
+        </div>
+      </article>
+      <div style="margin-top:16px">
+        <button class="big-btn" id="drawBtn">🎲 抽一題</button>
+        <p class="progress-note" id="drawNote">共 13 題，抽過的不會重複</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 全部題目 -->
+  <section class="panel" id="p-list">
+    <div class="card">
+      <h2>全部題目（13 題）</h2>
+      <p class="lead">老師指定題號，或自己挑一類複習。點開每一題都有參考做法、可以這樣說、和 NG 做法。</p>
+      <div class="filters" id="filters"></div>
+      <div id="qList"></div>
+    </div>
+  </section>
+
+  <!-- 快問快答 -->
+  <section class="panel" id="p-quiz">
+    <div class="card" id="quizBox">
+      <div class="scorebar"><span id="quizProg"></span><span id="quizScore"></span></div>
+      <p class="qtext" id="quizQ"></p>
+      <div id="quizOpts"></div>
+      <div class="feedback" id="quizFb"></div>
+      <button class="big-btn" id="quizNext" hidden>下一題 →</button>
+      <div id="quizEnd" hidden style="text-align:center">
+        <div class="stars" id="quizStars"></div>
+        <h3 id="quizEndTitle"></h3>
+        <p class="lead" id="quizEndText"></p>
+        <button class="ghost-btn" id="quizRestart">再玩一次</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 判斷小卡 -->
+  <section class="panel" id="p-judge">
+    <p class="lead" style="margin-top:8px">今天檢修課的重點，整理成三張小卡。照順序點一點，邊點邊唸出來，記得更牢。</p>
+    <div class="judge-grid">
+      <div class="card">
+        <span class="chip yellow">車輛</span>
+        <h2>空踩判斷</h2>
+        <p class="lead">學員踩下去空空的、車子不往前，或喀啦喀啦跳齒——先不要硬踩。</p>
+        <button class="step"><b>1 停：</b>喊停，靠邊到安全處，下車牽。</button>
+        <button class="step"><b>2 看鍊條：</b>鍊條還在前齒盤和後飛輪上嗎？掉鍊先處理掉鍊。</button>
+        <button class="step"><b>3 看變速：</b>是不是剛換檔還沒入檔？牽車慢走、輕轉踏板讓它入檔。</button>
+        <button class="step"><b>4 試：</b>後輪離地輕轉踏板，順了再慢騎一小段確認。</button>
+        <button class="step"><b>5 報：</b>還是不順就回報老師，牽車到集合點，不硬騎。</button>
+        <div class="ng"><b>NG：</b>邊騎邊猛踩、猛換檔——鍊條會卡死，學員可能摔車。</div>
+      </div>
+      <div class="card">
+        <span class="chip yellow">車輛</span>
+        <h2>座墊高度判斷</h2>
+        <p class="lead">座墊不對，騎一天膝蓋痛、屁股痛、還騎不快。出發前就調好。</p>
+        <button class="step"><b>1 基準：</b>腳跟踩在踏板最低點，膝蓋微微彎——這是剛好的高度。</button>
+        <button class="step"><b>2 太低：</b>膝蓋彎很多、踩起來很費力 → 座墊升高。</button>
+        <button class="step"><b>3 太高：</b>身體左右搖、腳尖才碰得到踏板 → 座墊降低。</button>
+        <button class="step"><b>4 鎖緊：</b>快拆扳緊、座墊方向朝正前方，壓一壓不滑動。</button>
+        <button class="step"><b>5 試騎：</b>慢騎一小段，學員說舒服、腳尖能點地穩住車。</button>
+        <div class="ng"><b>NG：</b>邊騎邊調、沒鎖緊就出發——座墊滑下去或歪掉更危險。</div>
+      </div>
+      <div class="card">
+        <span class="chip red">身體</span>
+        <h2>學員身體狀況</h2>
+        <p class="lead">幹部不診斷、不給藥。幹部的工作是：發現、陪伴、回報。</p>
+        <div class="light g"><span class="dot"></span><div><b>綠燈</b>：能說話、臉色正常、只是累 → 放慢速度、補水、到休息點再評估。</div></div>
+        <div class="light y"><span class="dot"></span><div><b>黃燈</b>：頭暈、想吐、抽筋、膝蓋痛、哭著說騎不動 → 停到安全處休息，立刻回報老師，由老師決定。</div></div>
+        <div class="light r"><span class="dot"></span><div><b>紅燈</b>：胸痛、呼吸困難、昏倒、頭部撞擊、大量出血、意識不清 → 大聲求援找老師，陪在旁邊不要離開，老師會打 119。</div></div>
+        <div class="say">問的時候這樣問：「你哪裡不舒服？什麼時候開始的？剛剛有吃東西、喝水嗎？」</div>
+      </div>
+    </div>
+  </section>
+
+  <details class="teacher">
+    <summary>🧑‍🏫 老師帶領流程（30 分鐘）</summary>
+    <div class="flow">
+      <div><b>0–3 分</b><span>全班唸口訣「停、看、問、報、陪」，說明幹部不診斷、不給藥、不指揮交通、不丟下學員。</span></div>
+      <div><b>3–13 分</b><span>第一輪：每組抽 1 題，討論 3 分鐘後演出來，觀察員回饋，老師補充。</span></div>
+      <div><b>13–23 分</b><span>第二輪：換角色再抽 1 題；時間夠的組別挑戰第 6、8 題（身體紅燈題）。</span></div>
+      <div><b>23–28 分</b><span>全班一起玩「快問快答」，投影題目、全班比手勢作答。</span></div>
+      <div><b>28–30 分</b><span>收尾：每位幹部說一句「我會先做的是……」，老師確認回報方式與集合點約定。</span></div>
+    </div>
+  </details>
+
+  <footer>幹部訓練情境演練 v1 · 2026-12-19 使用<br>口訣：停、看、問、報、陪</footer>
+</div>
+
+<script>
+var SCENARIOS=[
+{cat:"安全",title:"隊伍拉長了",scene:"海線直路，前面越騎越快，你陪的學員開始喘、速度一直掉，隊伍被拉成很長一條，後面看不到前面了。你是中段的幹部，怎麼辦？",
+ steps:["不要催學員加速，也不要丟下他去追前面。","回報老師：隊伍拉長、我們在哪個位置、學員狀況如何，請前面在安全處等或放慢。","陪學員用穩定的速度騎，提醒補水、調整呼吸。","確認你後面沒有其他落單的學員。"],
+ say:"「我們照自己的速度騎就好，前面會在安全的地方等我們，我陪你。」",
+ ng:"一直喊「快一點、快跟上」，或自己衝去前面，把慢的學員留在後面。"},
+{cat:"安全",title:"路口隊伍被切成兩半",scene:"過路口時燈號變了，隊伍前半已經過去，後半還在這一邊，學員看著對面的同伴，想衝過去。你怎麼辦？",
+ steps:["沒過的就停下來等綠燈，不要闖、不要衝。","舉手示意後方隊員停下，站在路邊安全處等。","回報老師：隊伍分成兩段、我們停在哪個路口。","綠燈後整隊一起過，過完清點人數。"],
+ say:"「停，我們等下一個綠燈。前面的人會在對面安全的地方等我們。」",
+ ng:"站在馬路中間擋車指揮交通，或揮手叫學員「快衝過去」。幹部不指揮車流。"},
+{cat:"車輛",title:"掉鍊了，還在硬踩",scene:"學員的鍊條掉了，他還坐在車上用力踩，鍊條卡在齒盤邊喀啦作響，後面的隊員快撞上來了。你怎麼辦？",
+ steps:["先喊停，帶他靠邊到安全處，後方隊員也停下或繞開。","下車牽車，不要再踩——硬踩會卡死甚至摔車。","學過掛鍊就協助掛回，轉一圈踏板確認順暢；不確定就回報老師或技師。","手沾到油污擦乾淨，慢騎一小段確認沒問題再跟上隊伍。"],
+ say:"「先停下來靠邊，我陪你牽到旁邊，我們一起看鍊條。」",
+ ng:"蹲在車道中間修車，或叫學員邊騎邊用腳踢鍊條。"},
+{cat:"車輛",title:"空踩：踩下去車子不往前",scene:"學員說：「我一直踩，可是車子都不動，腳下空空的！」他越踩越用力，車身開始搖晃。你怎麼辦？",
+ steps:["喊停、靠邊、下車牽，不讓他繼續猛踩。","看鍊條：還在齒盤和飛輪上嗎？掉了先處理掉鍊。","看變速：是不是剛換檔沒入檔？牽車慢走、輕轉踏板讓它入檔。","後輪離地輕轉踏板測試，順了再慢騎確認；不順就回報老師，牽車到集合點。"],
+ say:"「先停下來不要踩了，我們牽到旁邊看是鍊條還是變速的問題。」",
+ ng:"叫他「再用力踩幾下就好了」，或邊騎邊猛換檔。"},
+{cat:"車輛",title:"座墊不對，膝蓋痛",scene:"休息點，學員揉著膝蓋說很痛。你看他騎車時膝蓋彎得很厲害，座墊明顯太低；旁邊另一位學員身體左右搖，座墊又太高。你怎麼辦？",
+ steps:["在休息點處理，不要邊騎邊調。","判斷基準：腳跟踩踏板最低點，膝蓋微微彎，就是剛好的高度。","太低升高、太高降低，座墊朝正前方，快拆鎖緊、壓一壓不滑動。","讓學員慢騎一小段試試，腳尖能點地穩住車、說舒服了再出發；不確定請老師確認。"],
+ say:"「你的座墊太低了，難怪膝蓋痛。我們調高一點，你再騎一小段試試看。」",
+ ng:"隨便拉高就出發，沒鎖緊快拆——騎到一半座墊滑下去更危險。"},
+{cat:"身體",title:"臉色發白、頭暈想吐",scene:"騎到一半，學員臉色發白、冒冷汗，說頭暈、想吐，車騎得歪歪的。你怎麼辦？",
+ steps:["立刻停到路邊安全、陰涼處，讓他坐下休息，不要再上車。","問清楚：哪裡不舒服、什麼時候開始、剛剛有沒有吃東西喝水。","馬上回報老師：位置、學員狀況，由老師決定後續處理。","陪在旁邊觀察；若胸痛、呼吸困難或意識不清，大聲求援找老師。"],
+ say:"「我們先停下來坐著休息，我馬上請老師過來，我陪你。」",
+ ng:"說「忍一下，快到了」繼續騎，或拿自己的藥給他吃。幹部不給藥。"},
+{cat:"身體",title:"抽筋了，哭著說騎不動",scene:"上坡路段，學員小腿抽筋，停在路邊哭，說「我不要騎了，我騎不動」。其他學員在旁邊看。你怎麼辦？",
+ steps:["先帶到安全處停下，陪他坐下休息、補水，抽筋的腳輕輕伸展。","問他：哪裡痛、痛多久、剛剛有沒有喝水吃東西。","回報老師，由老師決定休息、上保母車或調整節奏——不要自己決定讓他脫隊。","鼓勵但不比較：不說「別人都騎得上去」。"],
+ say:"「先休息一下，喝點水。我陪你，老師等一下就來，我們一起想辦法。」",
+ ng:"拉著他硬騎、笑他體力差，或自己叫他先回家、自己去追隊伍。"},
+{cat:"身體",title:"學員跌倒了",scene:"前面的學員突然倒地，車壓在腳上，後面的隊員紛紛煞車。你是最近的幹部，第一步做什麼？",
+ steps:["先讓後方隊員停下或安全繞開，避免連環追撞。","不要急著把人拉起來。先問：頭有沒有撞到？哪裡痛？能不能動？","回報老師來處理傷口和檢查；頭部撞擊、嘔吐、意識異常要大聲求援。","安撫學員，陪在旁邊；車子移到路邊，不要擋路。"],
+ say:"「先不要動，告訴我哪裡痛。老師馬上來，我在這裡陪你。」",
+ ng:"一把拉起來說「沒事啦繼續騎」，只檢查車不檢查人，或拿手機拍照傳群組。"},
+{cat:"團隊",title:"競速、並排、拍照",scene:"兩個學員開始並排聊天、互相超車競速，其中一個還拿出手機邊騎邊拍照。你怎麼辦？",
+ steps:["騎到他們旁邊（不要追逐），溫和但明確地請他們靠右、單列、手機收起來。","說理由，不只說規定：並排會擋到後車，拍照分心容易摔。","確認他們回到隊伍位置；若不聽，回報老師，不要跟他們吵。"],
+ say:"「靠右邊一個接一個騎喔，手機先收起來，休息點我幫你拍。」",
+ ng:"自己超車去追他們、在路上搶手機，或大聲罵人讓場面更亂。"},
+{cat:"團隊",title:"「你又不是老師」",scene:"你提醒學員靠右騎，他回你：「你又不是老師，幹嘛管我？」旁邊的學員都在看。你怎麼辦？",
+ steps:["不爭誰大誰小，冷靜重申這是全隊的安全約定，不是你個人的命令。","給他選擇：靠右跟隊伍騎，或到休息點請老師一起談。","他還是不配合，就回報老師協助，不要放著不管，也不要丟下他。","事後把經過告訴老師，不在學員面前抱怨。"],
+ say:"「我不是老師，我是陪你們騎的幹部。靠右是我們全隊說好的，為了大家安全。」",
+ ng:"威脅處罰、跟他吵起來，或生氣不理他、把他留在隊伍後面。"},
+{cat:"天氣路線",title:"下雨又強風的海線",scene:"第一天海線下起雨，風很大，學員的雨衣被吹得啪啪響，有人開始發抖，路面有積水。你怎麼辦？",
+ steps:["提醒全隊放慢、拉長車距、雙手握把，煞車輕輕按，不要急煞。","避開積水、白線和金屬水溝蓋，這些地方最滑。","有人冷到發抖、臉色不好，立刻回報老師；能見度太差就停安全處等老師決定。","雨衣穿好拉鍊拉上，不撐傘騎車。"],
+ say:"「下雨路滑，我們慢一點、距離拉開，煞車輕輕按就好。」",
+ ng:"撐傘騎車、急煞打滑，或躲在大車旁邊避風——大車轉彎最危險。"},
+{cat:"團隊",title:"休息點少了一個人",scene:"休息點清點人數，發現少了一位學員。有人說他剛剛好像說要去買飲料。你怎麼辦？",
+ steps:["立刻回報老師：少了誰、最後看到的時間和地點、穿什麼衣服。","留在原地清點其他人，顧好在場的學員，不要自己跑去找。","等老師分工找人；找到後確認學員狀況，再整隊出發。"],
+ say:"（對老師）「老師，休息點少一位，最後看到是十分鐘前在便利商店門口，穿黃色車衣。」",
+ ng:"自己離隊跑去找人，讓其他學員沒人顧；或想說「他等一下就會回來」而不說。"},
+{cat:"團隊",title:"加碼題：晚上室內課吵翻了",scene:"晚上室內課程，學員累了一天開始吵鬧、滑手機，有人趴著睡覺，講師的聲音被蓋過去。你是幹部，怎麼辦？",
+ steps:["先用約定好的集合口令或手勢讓大家安靜，不要跟學員比大聲。","走到吵鬧的學員旁邊小聲提醒，給他一個小任務（發講義、計時）讓他參與。","有人真的很累想睡，先關心身體狀況，必要時回報老師，不要硬叫醒責備。","課程結束提醒明天集合時間和要帶的東西，確認每個人都聽到。"],
+ say:"「我知道大家今天很累，我們專心最後二十分鐘，明天騎車會用到。」",
+ ng:"大聲吼叫、沒收手機跟學員起衝突，或放任不管自己滑手機。"}
+];
+
+var QUIZ=[
+{q:"遇到狀況，幹部的口訣順序是？",opts:["報、陪、停、看、問","停、看、問、報、陪","看、停、陪、問、報"],a:1,fb:"停、看、問、報、陪。先停到安全處，再看人看車，問清楚，回報老師，陪著學員。"},
+{q:"座墊高度剛好的判斷方式是？",opts:["腳尖踩踏板最低點，膝蓋打直","腳跟踩踏板最低點，膝蓋微微彎","坐上去雙腳能平踩地面"],a:1,fb:"腳跟踩踏板最低點、膝蓋微彎，就是剛好的高度。太低膝蓋痛，太高身體左右搖。"},
+{q:"學員空踩、車子不往前，第一步是？",opts:["叫他再用力踩幾下","邊騎邊猛換檔","停到安全處，下車看鍊條和變速"],a:2,fb:"先停、靠邊、下車。硬踩會讓鍊條卡死，學員可能摔車。"},
+{q:"學員臉色發白、頭暈想吐，幹部應該？",opts:["說忍一下，快到了","停下休息，馬上回報老師，陪在旁邊","拿自己的藥給他吃"],a:1,fb:"這是黃燈狀況：停、問、報、陪。幹部不給藥、不診斷，由老師決定。"},
+{q:"學員掉鍊了，正確做法是？",opts:["蹲在車道中間馬上修","靠邊停下，下車牽車，處理好再慢騎確認","邊騎邊用腳踢鍊條"],a:1,fb:"先離開車道到安全處。修車永遠不在車道中間進行。"},
+{q:"路口燈號變了，隊伍被切成兩半，後半的幹部應該？",opts:["站在路中擋車，讓學員過","揮手叫學員快衝過去","停下等綠燈，回報老師隊伍分開的位置"],a:2,fb:"幹部不指揮交通、不闖燈。停下等綠燈，前面的人在安全處等。"},
+{q:"休息點發現少了一位學員，幹部應該？",opts:["自己跑去找他","立刻回報老師最後看到的時間地點，留在原地顧其他人","等一下他就會自己回來，不用說"],a:1,fb:"馬上報、原地顧人、等老師分工。幹部離隊找人，其他學員就沒人顧了。"},
+{q:"下面哪一件事，幹部絕對不能做？",opts:["陪學員在路邊休息","把狀況回報給老師","給學員吃藥、指揮交通、丟下學員去追隊伍"],a:2,fb:"不給藥、不指揮交通、不丟下學員。幹部的力量是發現、陪伴、回報。"}
+];
+
+/* tabs */
+var tabs=document.querySelectorAll(".tab");
+tabs.forEach(function(t){t.addEventListener("click",function(){
+  tabs.forEach(function(x){x.setAttribute("aria-selected","false")});
+  t.setAttribute("aria-selected","true");
+  document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("on")});
+  document.getElementById(t.dataset.panel).classList.add("on");
+  window.scrollTo({top:0,behavior:"smooth"});
+})});
+
+/* answer html */
+function answerHTML(s){
+  var lis=s.steps.map(function(x){return "<li>"+x+"</li>"}).join("");
+  return "<h3>參考做法（停・看・問・報・陪）</h3><ol>"+lis+"</ol>"+
+    "<div class='say'>🗣 可以這樣說："+s.say+"</div>"+
+    "<div class='ng'><b>NG 做法：</b>"+s.ng+"</div>";
+}
+
+/* draw */
+var drawn=[],current=null;
+var drawBtn=document.getElementById("drawBtn"),drawCard=document.getElementById("drawCard"),
+    drawStage=document.getElementById("drawStage"),drawNote=document.getElementById("drawNote"),
+    revealBtn=document.getElementById("revealBtn"),drawAnswer=document.getElementById("drawAnswer");
+drawBtn.addEventListener("click",function(){
+  var pool=SCENARIOS.map(function(_,i){return i}).filter(function(i){return drawn.indexOf(i)<0});
+  if(pool.length===0){drawn=[];pool=SCENARIOS.map(function(_,i){return i});}
+  var idx=pool[Math.floor(Math.random()*pool.length)];
+  drawn.push(idx);current=SCENARIOS[idx];
+  drawStage.hidden=true;drawCard.hidden=false;
+  document.getElementById("drawCat").textContent="第 "+(idx+1)+" 題 · "+current.cat;
+  document.getElementById("drawTitle").textContent=current.title;
+  document.getElementById("drawScene").textContent=current.scene;
+  drawAnswer.innerHTML=answerHTML(current);
+  drawAnswer.classList.remove("on");
+  revealBtn.textContent="演完了，看參考做法";
+  drawBtn.textContent="🎲 再抽一題";
+  drawNote.textContent="已抽 "+drawn.length+" / "+SCENARIOS.length+" 題，抽過的不會重複";
+  resetTimer();
+  drawCard.scrollIntoView({behavior:"smooth",block:"start"});
+});
+revealBtn.addEventListener("click",function(){
+  var on=drawAnswer.classList.toggle("on");
+  revealBtn.textContent=on?"收起參考做法":"演完了，看參考做法";
+});
+
+/* timer */
+var remain=180,timerId=null;
+var clock=document.getElementById("clock"),timerBtn=document.getElementById("timerBtn");
+function paintClock(){
+  var m=Math.floor(remain/60),s=remain%60;
+  clock.textContent=m+":"+(s<10?"0":"")+s;
+  clock.classList.toggle("urgent",remain<=30&&remain>0);
+}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}timerBtn.textContent="▶ 開始討論";}
+function resetTimer(){stopTimer();remain=180;paintClock();}
+timerBtn.addEventListener("click",function(){
+  if(timerId){stopTimer();timerBtn.textContent="▶ 繼續";return;}
+  if(remain<=0)remain=180;
+  timerBtn.textContent="⏸ 暫停";
+  timerId=setInterval(function(){
+    remain--;paintClock();
+    if(remain<=0){stopTimer();timerBtn.textContent="⏰ 時間到，再來一次";
+      if(navigator.vibrate)navigator.vibrate([200,100,200]);}
+  },1000);
+});
+document.getElementById("timerReset").addEventListener("click",resetTimer);
+paintClock();
+
+/* list + filters */
+var cats=["全部","安全","車輛","身體","團隊","天氣路線"];
+var filtersEl=document.getElementById("filters"),qList=document.getElementById("qList");
+cats.forEach(function(c,i){
+  var b=document.createElement("button");b.className="fbtn";b.textContent=c;
+  b.setAttribute("aria-pressed",i===0?"true":"false");
+  b.addEventListener("click",function(){
+    filtersEl.querySelectorAll(".fbtn").forEach(function(x){x.setAttribute("aria-pressed","false")});
+    b.setAttribute("aria-pressed","true");renderList(c);
+  });
+  filtersEl.appendChild(b);
+});
+function renderList(cat){
+  qList.innerHTML="";
+  SCENARIOS.forEach(function(s,i){
+    if(cat!=="全部"&&s.cat!==cat)return;
+    var d=document.createElement("details");d.className="q";
+    d.innerHTML="<summary><span class='num'>"+(i+1)+"</span><span>"+s.title+"</span>"+
+      "<span class='chip' style='margin-left:auto'>"+s.cat+"</span></summary>"+
+      "<div class='body'><p class='scene'>"+s.scene+"</p>"+answerHTML(s)+"</div>";
+    qList.appendChild(d);
+  });
+}
+renderList("全部");
+
+/* quiz */
+var qi=0,qScore=0,qAnswered=false;
+var quizQ=document.getElementById("quizQ"),quizOpts=document.getElementById("quizOpts"),
+    quizFb=document.getElementById("quizFb"),quizNext=document.getElementById("quizNext"),
+    quizProg=document.getElementById("quizProg"),quizScore=document.getElementById("quizScore"),
+    quizEnd=document.getElementById("quizEnd");
+function renderQuiz(){
+  qAnswered=false;
+  var item=QUIZ[qi];
+  quizProg.textContent="第 "+(qi+1)+" / "+QUIZ.length+" 題";
+  quizScore.textContent="答對 "+qScore+" 題";
+  quizQ.textContent=item.q;
+  quizFb.className="feedback";quizFb.textContent="";
+  quizNext.hidden=true;quizEnd.hidden=true;
+  quizOpts.innerHTML="";
+  item.opts.forEach(function(o,i){
+    var b=document.createElement("button");b.className="opt";
+    b.textContent="ABC"[i]+"．"+o;
+    b.addEventListener("click",function(){
+      if(qAnswered)return;qAnswered=true;
+      var right=i===item.a;
+      if(right)qScore++;
+      quizOpts.querySelectorAll(".opt").forEach(function(x,j){
+        x.disabled=true;
+        if(j===item.a)x.classList.add("right");
+        else if(j===i)x.classList.add("wrong");
+      });
+      quizFb.textContent=(right?"✅ 答對了！":"❌ 再想想——")+item.fb;
+      quizFb.className="feedback on "+(right?"ok":"no");
+      quizScore.textContent="答對 "+qScore+" 題";
+      quizNext.textContent=qi===QUIZ.length-1?"看結果 ⭐":"下一題 →";
+      quizNext.hidden=false;
+    });
+    quizOpts.appendChild(b);
+  });
+}
+quizNext.addEventListener("click",function(){
+  if(qi<QUIZ.length-1){qi++;renderQuiz();}
+  else{
+    quizQ.textContent="";quizOpts.innerHTML="";quizFb.className="feedback";
+    quizNext.hidden=true;quizProg.textContent="完成！";
+    var stars=qScore>=7?3:(qScore>=5?2:1);
+    document.getElementById("quizStars").innerHTML="<span>⭐</span>".repeat(stars);
+    document.getElementById("quizEndTitle").textContent=
+      qScore>=7?"太厲害了，幹部準備好了！":(qScore>=5?"很不錯，再複習一下就滿分":"沒關係，回去看判斷小卡再來一次");
+    document.getElementById("quizEndText").textContent=
+      "你答對了 "+qScore+" / "+QUIZ.length+" 題。記住口訣：停、看、問、報、陪。";
+    quizEnd.hidden=false;
+  }
+});
+document.getElementById("quizRestart").addEventListener("click",function(){
+  qi=0;qScore=0;renderQuiz();
+});
+renderQuiz();
+
+/* judge steps tap */
+document.querySelectorAll(".step").forEach(function(s){
+  s.addEventListener("click",function(){s.classList.toggle("done")});
+});
+</script>
+</body>
+</html>
